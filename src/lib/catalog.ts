@@ -24,14 +24,10 @@ export type Collection = {
   tagline: string;
   image: string;
   imageAlt: string;
-  /** Wide banner for the collection page when the card image is too tall to crop well. */
-  heroImage?: string;
   /** A standalone release, labelled as a drop rather than the core collection. */
   drop?: boolean;
-  /** A short muted clip from the drop, looped on its page and homepage tile. */
+  /** A short muted clip from the drop, looped on its tile on the drops page. */
   video?: { src: string; poster: string };
-  /** Photos from the drop's shoot, shown under its pieces. */
-  gallery?: { src: string; alt: string }[];
 };
 
 /** Newest first: the collections page and its tabs follow this order. */
@@ -41,31 +37,17 @@ export const collections: Collection[] = [
     name: "Signature",
     tagline: "The VÄNTÉ name, in black on white rib.",
     image: "/images/official/drops/signature-look-park-4x5.jpg",
-    heroImage: "/images/official/drops/signature-banner.jpg",
     imageAlt: "The Signature Rib Tank with the Signature Snap Short",
     drop: true,
     video: { src: "/videos/signature-drop-sound.mp4", poster: "/images/official/drops/signature-video-poster.jpg" },
-    gallery: [
-      { src: "/images/official/drops/signature-look-park.jpg", alt: "The Signature Rib Tank with the Signature Snap Short and heels" },
-      { src: "/images/official/drops/signature-look-plaza.jpg", alt: "The Signature Rib Tank and Signature Snap Short with white socks and trainers" },
-      { src: "/images/official/drops/signature-crop-tank.jpg", alt: "The VÄNTÉ script and figure emblem on the Signature Rib Tank" },
-    ],
   },
   {
     slug: "advantage-club",
     name: "Advantage Club",
     tagline: "A postcard from St. Vänté, worn on a ringer tee.",
     image: "/images/official/drops/advantage-club-tile.jpg",
-    heroImage: "/images/official/drops/advantage-club-banner.jpg",
     imageAlt: "Three friends in the St. Vänté Advantage Club Tee around a red chair",
     drop: true,
-    gallery: [
-      { src: "/images/official/drops/advantage-club-group-chair.jpg", alt: "Three friends in the St. Vänté Advantage Club Tee around a red chair" },
-      { src: "/images/official/drops/advantage-club-group-lounge.jpg", alt: "The St. Vänté Advantage Club Tee worn three ways on the landing" },
-      { src: "/images/official/drops/advantage-club-solo-seated.jpg", alt: "The St. Vänté Advantage Club Tee with denim shorts and heels" },
-      { src: "/images/official/drops/advantage-club-reclined-01.jpg", alt: "The St. Vänté Advantage Club Tee with wide-leg jeans in the red chair" },
-      { src: "/images/official/drops/advantage-club-reclined-02.jpg", alt: "Lounging in the red chair in the St. Vänté Advantage Club Tee" },
-    ],
   },
   { slug: "bloom", name: "Bloom", tagline: "Script and flowers on white and burgundy.", image: "/images/official/drops/bloom-raglan-tee.jpg", imageAlt: "Bloom Raglan Tees laid out in the sun", drop: true },
   { slug: "chapter-01", name: "Chapter 01", tagline: "Where the story begins.", image: "/images/official/campaign/campaign-harbor-01.jpg", imageAlt: "VÄNTÉ Chapter 01 campaign at the harbor" },
