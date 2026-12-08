@@ -1,13 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/icons";
-import { LoopVideo } from "@/components/loop-video";
 import { NewsletterForm } from "@/components/newsletter-form";
-import { ProductCard } from "@/components/product-card";
-import { collections, getCollection, products } from "@/lib/catalog";
-
-const drops = collections.filter((c) => c.drop);
-const chapterPieces = products.filter((p) => !getCollection(p.collection)?.drop);
 
 export default function Home() {
   return (
@@ -51,56 +45,6 @@ export default function Home() {
               VÄNTÉ exists for those who refuse to be defined by where they started. Every collection is a reminder that challenges are not the end of the story — they are often the beginning.
             </p>
             <Link href="/story" className="link-line mt-6 inline-block">Read our story</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Products */}
-      <section className="py-[clamp(4.5rem,9vw,8rem)]">
-        <div className="page-frame">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="eyebrow">The current chapter</p>
-              <h2 className="display mt-5 text-[clamp(3rem,7vw,7rem)]">Where the story begins.</h2>
-            </div>
-            <Link href="/collections" className="btn">View all pieces <ArrowIcon /></Link>
-          </div>
-        </div>
-        <div className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(1rem,4vw,4.5rem)] sm:grid sm:grid-cols-2 sm:overflow-visible lg:mx-auto lg:max-w-[1520px] lg:grid-cols-4 lg:gap-5">
-          {chapterPieces.map((p) => (
-            <div key={p.slug} className="w-[78vw] shrink-0 snap-start sm:w-auto">
-              <ProductCard product={p} />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Drops */}
-      <section className="pb-[clamp(4.5rem,9vw,8rem)] pt-[clamp(4rem,8vw,7rem)]">
-        <div className="page-frame">
-          <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
-            <div>
-              <p className="eyebrow">Latest drops</p>
-              <h2 className="display mt-5 text-[clamp(3rem,7vw,7rem)]">Each one, its own story.</h2>
-            </div>
-            <Link href="/collections" className="btn">Shop all drops <ArrowIcon /></Link>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {drops.map((d) => (
-              <Link key={d.slug} href={`/collections/${d.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-[32px] bg-graphite shadow-[0_14px_38px_rgb(0_0_0/0.45)]" data-reveal>
-                {d.video ? (
-                  <LoopVideo src={d.video.src} poster={d.video.poster} label={d.imageAlt} className="absolute inset-0 h-full w-full object-cover" />
-                ) : (
-                  <Image src={d.image} alt={d.imageAlt} fill sizes="(min-width: 768px) 32vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
-                )}
-                <div className="glass-deep absolute inset-x-3 bottom-3 rounded-[24px] p-5">
-                  <p className="eyebrow">New drop</p>
-                  <h3 className="mt-2 font-serif text-4xl text-bone">{d.name}</h3>
-                  <p className="mt-2 max-w-xs text-sm leading-6 text-bone/75">{d.tagline}</p>
-                  <span className="link-line mt-4 inline-block">Shop the drop</span>
-                </div>
-              </Link>
-            ))}
           </div>
         </div>
       </section>

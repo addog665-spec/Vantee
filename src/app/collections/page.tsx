@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { CollectionTabs } from "@/components/collection-tabs";
-import { PageHero } from "@/components/page-hero";
 import { ProductGrid } from "@/components/product-card";
 import { products } from "@/lib/catalog";
 
@@ -13,14 +12,8 @@ export const metadata: Metadata = {
 export default function CollectionsPage() {
   return (
     <>
-      <PageHero
-        eyebrow="The wardrobe"
-        title="Objects with purpose."
-        intro="The pieces are edited as a whole, but designed to be claimed individually."
-        image="/images/official/campaign/campaign-harbor-02.jpg"
-        imageAlt="VÄNTÉ campaign at the harbor"
-      />
-      <section className="pb-24 pt-10">
+      <h1 className="sr-only">Collections</h1>
+      <section className="pb-24 pt-28 sm:pt-32">
         <div className="page-frame">
           <CollectionTabs active="all" />
           <ProductGrid products={products} />
