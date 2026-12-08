@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/icons";
 import { NewsletterForm } from "@/components/newsletter-form";
+import { ScrollFade } from "@/components/scroll-fade";
 
 export default function Home() {
   return (
@@ -32,22 +33,22 @@ export default function Home() {
       </section>
 
       {/* Point of view */}
-      <section className="on-light float-panel my-3 bg-bone text-ink">
+      <ScrollFade className="on-light float-panel my-3 bg-bone text-ink">
         <div className="page-frame page-section grid gap-10 md:grid-cols-[1fr_minmax(0,22rem)] md:items-end">
-          <div data-reveal>
+          <div>
             <p className="eyebrow">More than fashion</p>
             <p className="display mt-8 max-w-[18ch] text-[clamp(2.6rem,6vw,5.75rem)] leading-[1.02]">
               The art of turning adversity into advantage.
             </p>
           </div>
-          <div data-reveal>
+          <div>
             <p className="text-[0.95rem] leading-7 text-ink/70">
               VÄNTÉ exists for those who refuse to be defined by where they started. Every collection is a reminder that challenges are not the end of the story — they are often the beginning.
             </p>
             <Link href="/story" className="link-line mt-6 inline-block">Read our story</Link>
           </div>
         </div>
-      </section>
+      </ScrollFade>
 
       {/* Newsletter */}
       <section className="py-20">

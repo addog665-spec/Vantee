@@ -157,6 +157,9 @@ img { display: block; max-width: 100%; }
   position: absolute;
 }
 
+/* Without JavaScript the scroll fade never runs, so show its section straight away. */
+@media (scripting: none) { .scroll-fade { opacity: 1 !important; transform: none !important; } }
+
 /* Scroll reveal: content is visible by default and only animates once JS marks it ready. */
 .reveal-ready [data-reveal] {
   opacity: 0;
